@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Result</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #C8CACA, #FFD700);
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .content {
+      padding: 40px;
+      text-align: center;
+      max-width: 800px;
+      margin: 100px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .alert {
+      position: absolute;
+      top: -20px; left: 50%;
+      transform: translateX(-50%);
+      background: #ff4c4c;
+      color: white;
+      padding: 20px;
+      border-radius: 5px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      width: calc(100% + 40px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .content h1 { font-size: 3rem; margin-bottom: 30px; }
+    .content p { margin: 15px 0; }
+    audio { display: none; }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <h1>Prediction Results</h1>
+    <p><strong>Random Forest Prediction:</strong> {{ 'Fraud' if pred_rf == 1 else 'Not Fraud' }}</p>
+    <p><strong>Logistic Regression Prediction:</strong> {{ 'Fraud' if pred_lr == 1 else 'Not Fraud' }}</p>
+
+    {% if pred_rf == 1 or pred_lr == 1 %}
+      <div class="alert">
+        ⚠️ Fraud Detected!<br>
+        Please <strong>contact your bank</strong> or your <strong>government cyber-security agency</strong> immediately.
+      </div>
+    {% endif %}
+
+    <audio id="siren" src="{{ url_for('static', filename='sirensound.mp3') }}" preload="auto"></audio>
+  </div>
+
+  <script>
+    const rf = {{ pred_rf }};
+    const lr = {{ pred_lr }};
+    const siren = document.getElementById('siren');
+    window.addEventListener('load', () => {
+      if (rf === 1 || lr === 1) {
+        siren.play().catch(e => console.error('Audio error:', e));
+      }
+    });
+  </script>
+</body>
+</html>

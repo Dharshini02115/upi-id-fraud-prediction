@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Fraud Detection</title>
+    <style>
+        /* Center the entire body */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #C8CACA, #FFD700); /* Silver to Gold gradient */
+            color: white; /* White text for contrast */
+        }
+
+        /* Style the form container */
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            height: 80vh; /* Adjust height as needed */
+            overflow-y: auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            color: black; /* Black text inside the form */
+        }
+
+        /* Style the form */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Style the labels */
+        label {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Style the input fields */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            box-sizing: border-box;
+        }
+
+        /* Style the submit button */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Button hover effect */
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <form method="POST">
+            <h1>UPI Fraud Detection System</h1>
+            <label for="trans_hour">Transaction Hour (0-23):</label>
+            <input type="text" id="trans_hour" name="trans_hour" required><br><br>
+
+            <label for="trans_day">Transaction Day (1-31):</label>
+            <input type="text" id="trans_day" name="trans_day" required><br><br>
+
+            <label for="trans_month">Transaction Month (1-12):</label>
+            <input type="text" id="trans_month" name="trans_month" required><br><br>
+
+            <label for="trans_year">Transaction Year:</label>
+            <input type="text" id="trans_year" name="trans_year" value="2025" required><br><br>
+
+            <label for="category">Transaction Category:</label>
+            <input type="text" id="category" name="category" required><br><br>
+
+            <label for="upi_number">UPI Number:</label>
+            <input type="text" id="upi_number" name="upi_number" required><br><br>
+
+            <label for="age">Age:</label>
+            <input type="text" id="age" name="age" required><br><br>
+
+            <label for="trans_amount">Transaction Amount:</label>
+            <input type="text" id="trans_amount" name="trans_amount" required><br><br>
+
+            <label for="state">State:</label>
+            <input type="text" id="state" name="state" required><br><br>
+
+            <label for="zip_code">ZIP Code:</label>
+            <input type="text" id="zip_code" name="zip_code" required><br><br>
+
+            <button type="submit">Predict Fraud Risk</button>
+        </form>
+    </div>
+</body>
+</html>
